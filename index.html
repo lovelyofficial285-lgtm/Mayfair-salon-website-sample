@@ -1,0 +1,812 @@
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayfair Aesthetics & Beauty — Award Winning Clinic & Salon, London</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+/* ═══════════════════════════════════════════
+   VARIABLES
+   ═══════════════════════════════════════════ */
+:root {
+  --ck:  #161311;
+  --cr:  #F0EBE1;
+  --gd:  #C9A98C;
+  --gd2: #b08e6f;
+  --rs:  #D4A0A0;
+  --mx:  #918979;
+  --cr2: #E6DFD2;
+}
+
+/* ═══════════════════════════════════════════
+   RESET
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Space Mono', monospace;
+  background: var(--cr);
+  color: var(--ck);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; }
+::selection { background: var(--gd); color: var(--ck); }
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════════ */
+.serif   { font-family: 'Playfair Display', 'Georgia', serif; }
+.mono    { font-family: 'Space Mono', 'Courier New', monospace; }
+
+.hd-xl {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.8vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: .01em;
+}
+.hd-lg {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
+  line-height: 1.12;
+  letter-spacing: .01em;
+}
+.hd-md {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.2;
+}
+.lbl {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.body-copy {
+  font-family: 'Space Mono', monospace;
+  font-size: .72rem;
+  line-height: 1.9;
+  letter-spacing: .025em;
+  color: var(--mx);
+}
+
+/* ═══════════════════════════════════════════
+   UTILITY
+   ═══════════════════════════════════════════ */
+.c-gd  { color: var(--gd); }
+.c-cr  { color: var(--cr); }
+.c-ck  { color: var(--ck); }
+.c-mx  { color: var(--mx); }
+.c-rs  { color: var(--rs); }
+.bg-dk { background: var(--ck); color: var(--cr); }
+.bg-cr { background: var(--cr); color: var(--ck); }
+.gold-line { width: 44px; height: 1px; background: var(--gd); }
+.sec-pad { padding: 6rem 0; }
+@media (max-width: 767px) { .sec-pad { padding: 3.5rem 0; } }
+section[id] { scroll-margin-top: 72px; }
+
+/* ═══════════════════════════════════════════
+   GHOST BUTTONS
+   ═══════════════════════════════════════════ */
+.btn-ghost {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  border: 1px solid var(--gd);
+  color: var(--gd);
+  background: transparent;
+  padding: .8rem 2rem;
+  border-radius: 0;
+  display: inline-block;
+  transition: background .3s, color .3s, border-color .3s;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.btn-ghost:hover {
+  background: var(--gd);
+  color: var(--ck);
+}
+.btn-ghost.cream {
+  border-color: rgba(240,235,225,.35);
+  color: var(--cr);
+}
+.btn-ghost.cream:hover {
+  background: var(--cr);
+  color: var(--ck);
+  border-color: var(--cr);
+}
+.btn-ghost.dark {
+  border-color: var(--ck);
+  color: var(--ck);
+}
+.btn-ghost.dark:hover {
+  background: var(--ck);
+  color: var(--cr);
+}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+   ═══════════════════════════════════════════ */
+.navbar-m {
+  padding: 1rem 0;
+  transition: background .4s ease, padding .35s ease, box-shadow .4s ease;
+  z-index: 1060;
+}
+.navbar-m.solid {
+  background: rgba(22,19,17,.98) !important;
+  backdrop-filter: blur(12px);
+  padding: .6rem 0;
+  box-shadow: 0 1px 0 rgba(240,235,225,.05);
+}
+.navbar-m .nav-link {
+  font-family: 'Space Mono', monospace;
+  font-size: .55rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--cr) !important;
+  padding: .5rem .85rem !important;
+  transition: color .3s;
+}
+.navbar-m .nav-link:hover,
+.navbar-m .nav-link.active { color: var(--gd) !important; }
+.brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--cr) !important;
+  letter-spacing: .04em;
+}
+.navbar-m .navbar-toggler {
+  border: 1px solid rgba(240,235,225,.2) !important;
+  padding: .25rem .5rem;
+}
+.navbar-m .navbar-toggler-icon {
+  width: 20px; height: 20px;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(240,235,225,.8)' stroke-linecap='round' stroke-width='1.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: rgba(22,19,17,.98);
+    padding: 1.2rem;
+    margin-top: .5rem;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   HERO  (~80vh, bg image)
+   ═══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: 80vh;
+  min-height: 520px;
+  max-height: 820px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://lh3.googleusercontent.com/gps-cs-s/AHRPTWmPxCRy-qXvBKiQ2ppymcgSiFQGBJ8SSWTG563HccNbAdeAUae6QCvd2AP_YGbOKDUV-DAcPbl1ZyxrZkXv1DiXuJUafsCliJzE0S_zUOHykWTJEB8i1MSwBPg06V0usXhrrXrv=s680-w680-h510-rw') center/cover no-repeat;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(22,19,17,.55) 0%,
+    rgba(22,19,17,.35) 45%,
+    rgba(22,19,17,.65) 100%
+  );
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 0 1rem;
+}
+/* Badge */
+.hero-badge {
+  position: absolute;
+  bottom: -28px;
+  right: 8%;
+  z-index: 5;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 1px solid var(--gd);
+  background: var(--ck);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.hero-badge .b1 { font-family: 'Space Mono', monospace; font-size: .38rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gd); }
+.hero-badge .b2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cr); line-height: 1; }
+.hero-badge .b3 { font-family: 'Space Mono', monospace; font-size: .36rem; letter-spacing: .2em; text-transform: uppercase; color: var(--rs); margin-top: 1px; }
+@media (max-width: 767px) {
+  .hero { height: 75vh; min-height: 460px; }
+  .hero-badge { width: 88px; height: 88px; right: 5%; bottom: -22px; }
+  .hero-badge .b2 { font-size: 1.1rem; }
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT STRIP (text only, cream)
+   ═══════════════════════════════════════════ */
+/* — uses .sec-pad, .bg-cr, text-center — */
+
+/* ═══════════════════════════════════════════
+   SERVICES GRID
+   ═══════════════════════════════════════════ */
+.svc-card { position: relative; }
+.svc-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+}
+.svc-img-wrap img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform .6s ease;
+  filter: brightness(.75);
+}
+.svc-card:hover .svc-img-wrap img {
+  transform: scale(1.05);
+}
+.svc-price {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  border: 1px solid var(--gd);
+  background: rgba(22,19,17,.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+.svc-price .sp-lbl { font-size: .34rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gd); font-family: 'Space Mono', monospace; }
+.svc-price .sp-val { font-family: 'Playfair Display', serif; font-size: .95rem; color: var(--cr); line-height: 1; }
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS (cream, text-only)
+   ═══════════════════════════════════════════ */
+.stars { color: var(--rs); font-size: .78rem; letter-spacing: .1em; }
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(.88rem, 1.2vw, 1.05rem);
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--ck);
+}
+.quote-author {
+  font-family: 'Space Mono', monospace;
+  font-size: .54rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--mx);
+}
+
+/* ═══════════════════════════════════════════
+   GALLERY
+   ═══════════════════════════════════════════ */
+.gal-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+.gal-row::-webkit-scrollbar { display: none; }
+.gal-item {
+  flex: 0 0 calc(33.333% - 11px);
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+.gal-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: brightness(.65);
+  transition: filter .4s, transform .6s;
+}
+.gal-item img:hover {
+  filter: brightness(.85);
+  transform: scale(1.04);
+}
+@media (max-width: 991px) { .gal-item { flex: 0 0 55%; } }
+@media (max-width: 575px) { .gal-item { flex: 0 0 82%; } }
+.gal-btn {
+  width: 44px; height: 44px;
+  border: 1px solid rgba(240,235,225,.18);
+  background: transparent;
+  color: var(--cr);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color .3s, color .3s;
+}
+.gal-btn:hover { border-color: var(--gd); color: var(--gd); }
+
+/* ═══════════════════════════════════════════
+   TEAM (cream, two-col)
+   ═══════════════════════════════════════════ */
+.team-img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  filter: brightness(.88);
+}
+
+/* ═══════════════════════════════════════════
+   HOURS & LOCATION
+   ═══════════════════════════════════════════ */
+.hrs-list { list-style: none; padding: 0; }
+.hrs-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: .6rem 0;
+  border-bottom: 1px solid rgba(240,235,225,.07);
+  font-family: 'Space Mono', monospace;
+  font-size: .68rem;
+  letter-spacing: .06em;
+}
+.hrs-list li:last-child { border-bottom: none; }
+
+/* ═══════════════════════════════════════════
+   MAP
+   ═══════════════════════════════════════════ */
+.map-embed {
+  width: 100%;
+  height: 200px;
+  border: 1px solid rgba(240,235,225,.08);
+  filter: grayscale(1) brightness(.65) contrast(1.1);
+  margin-top: 1.2rem;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.ftr-link {
+  font-family: 'Space Mono', monospace;
+  font-size: .52rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--mx);
+  transition: color .3s;
+}
+.ftr-link:hover { color: var(--ck); }
+.soc {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(22,19,17,.1);
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  color: var(--mx);
+  font-size: .78rem;
+  transition: border-color .3s, color .3s;
+}
+.soc:hover { border-color: var(--gd); color: var(--gd); }
+
+/* ═══════════════════════════════════════════
+   REVEAL ANIMATION
+   ═══════════════════════════════════════════ */
+.rv {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.rv.show { opacity: 1; transform: translateY(0); }
+.rv.d1 { transition-delay: .1s; }
+.rv.d2 { transition-delay: .2s; }
+.rv.d3 { transition-delay: .3s; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ 1 · NAVBAR ═══════════ -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-m" id="topNav">
+  <div class="container">
+    <a class="navbar-brand brand-text" href="#">Mayfair<span class="c-gd">.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-center" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#treatments">Treatments</a></li>
+        <li class="nav-item"><a class="nav-link" href="#hours">Prices</a></li>
+        <li class="nav-item"><a class="nav-link" href="#hours">Booking</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <a href="#contact" class="btn-ghost d-none d-lg-inline-block" style="padding:.5rem 1.4rem;font-size:.5rem;">Book Now</a>
+  </div>
+</nav>
+
+<!-- ═══════════ 2 · HERO ═══════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" role="img" aria-label="Woman receiving a luxury facial treatment at Mayfair Aesthetics"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-inner rv">
+    <p class="lbl c-gd mb-3">Mayfair Aesthetics & Beauty</p>
+    <h1 class="hd-xl c-cr mb-3">Award Winning<br>Beauty Clinic & Salon</h1>
+    <div class="gold-line mx-auto my-3"></div>
+    <p class="body-copy c-cr mb-4" style="color:rgba(240,235,225,.5); max-width:440px; margin-left:auto; margin-right:auto;">
+      Est. 2001 — 5 Dering Street, Mayfair, London.<br>Where luxury meets expertise.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3 mt-2">
+      <a href="#contact" class="btn-ghost">Book Now Online</a>
+      <a href="#contact" class="btn-ghost cream"><i class="bi bi-whatsapp me-2"></i>Book On WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="hero-badge">
+    <span class="b1">Since</span>
+    <span class="b2">2001</span>
+    <span class="b3">Est.</span>
+  </div>
+</section>
+
+<!-- ═══════════ 3 · ABOUT STRIP (text only) ═══════════ -->
+<section class="bg-cr sec-pad" id="about">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 text-center rv">
+        <p class="lbl c-gd mb-2">Since 2001</p>
+        <h2 class="hd-lg c-ck mb-3">A Legacy of Luxury Beauty</h2>
+        <div class="gold-line mx-auto mb-4"></div>
+        <p class="body-copy" style="max-width:560px; margin:0 auto;">
+          Mayfair Aesthetics & Beauty is a contemporary salon offering luxury facials, advanced laser hair removal, expert waxing & sugaring, bespoke manicure & pedicure services, and a dedicated tanning area featuring award-winning spray tan treatments and premium Ergoline sunbeds. Located on Dering Street in the heart of Mayfair, we have been setting the standard for over two decades.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 4 · SERVICES GRID ═══════════ -->
+<section class="bg-dk sec-pad" id="treatments">
+  <div class="container">
+    <div class="text-center mb-5 rv">
+      <p class="lbl c-gd mb-2">What We Offer</p>
+      <h2 class="hd-lg c-cr">Our Services</h2>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <!-- Waxing -->
+      <div class="col-md-4 rv">
+        <div class="svc-card">
+          <div class="svc-img-wrap">
+            <img src="https://images.pexels.com/photos/7020255/pexels-photo-7020255.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Professional waxing and skin treatment at Mayfair salon">
+            <div class="svc-price">
+              <span class="sp-lbl">From</span>
+              <span class="sp-val">£15</span>
+            </div>
+          </div>
+          <div class="pt-3">
+            <p class="lbl c-cr mb-1" style="font-size:.62rem; letter-spacing:.16em;">Waxing & Sugaring</p>
+            <p class="body-copy mb-0" style="font-size:.6rem; color:rgba(240,235,225,.4);">Full-body expert hair removal</p>
+          </div>
+        </div>
+      </div>
+      <!-- Tanning -->
+      <div class="col-md-4 rv d1">
+        <div class="svc-card">
+          <div class="svc-img-wrap">
+            <img src="https://images.pexels.com/photos/6634907/pexels-photo-6634907.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=650&w=650" alt="Luxury tanning and spray tan service at Mayfair Aesthetics">
+            <div class="svc-price">
+              <span class="sp-lbl">From</span>
+              <span class="sp-val">£25</span>
+            </div>
+          </div>
+          <div class="pt-3">
+            <p class="lbl c-cr mb-1" style="font-size:.62rem; letter-spacing:.16em;">Tanning</p>
+            <p class="body-copy mb-0" style="font-size:.6rem; color:rgba(240,235,225,.4);">Award-winning spray tan & Ergoline sunbeds</p>
+          </div>
+        </div>
+      </div>
+      <!-- Facials & Brows -->
+      <div class="col-md-4 rv d2">
+        <div class="svc-card">
+          <div class="svc-img-wrap">
+            <img src="https://images.pexels.com/photos/3985331/pexels-photo-3985331.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=650&w=650" alt="Luxury facial treatment at Mayfair beauty clinic">
+            <div class="svc-price">
+              <span class="sp-lbl">From</span>
+              <span class="sp-val">£35</span>
+            </div>
+          </div>
+          <div class="pt-3">
+            <p class="lbl c-cr mb-1" style="font-size:.62rem; letter-spacing:.16em;">Facials & Brows</p>
+            <p class="body-copy mb-0" style="font-size:.6rem; color:rgba(240,235,225,.4);">Luxury facials, brow shaping & tinting</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center rv">
+      <a href="#" class="btn-ghost">View All Treatments</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 5 · TESTIMONIALS (text only) ═══════════ -->
+<section class="bg-cr sec-pad" id="testimonials">
+  <div class="container">
+    <div class="text-center mb-5 rv">
+      <p class="lbl c-gd mb-2">Testimonials</p>
+      <h2 class="hd-lg c-ck mb-3">What Our Clients<br>Are Saying</h2>
+      <div class="stars mb-2">
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+      </div>
+      <p class="lbl c-mx" style="font-size:.45rem;">5.0 — Over 500 Reviews</p>
+    </div>
+
+    <div class="row g-4 g-lg-5">
+      <div class="col-md-4 rv">
+        <div class="text-center px-lg-2">
+          <p class="quote-text mb-4">"Absolutely the best facial I've ever had. The team at Mayfair are so professional and the salon is stunning. I wouldn't go anywhere else in London."</p>
+          <div class="gold-line mx-auto mb-3"></div>
+          <p class="quote-author mt-3 mb-0">Charlotte M.</p>
+        </div>
+      </div>
+      <div class="col-md-4 rv d1">
+        <div class="text-center px-lg-2">
+          <p class="quote-text mb-4">"I've been coming for laser hair removal for six months and the results are incredible. So clean, so meticulous. The Dering Street location is perfect."</p>
+          <div class="gold-line mx-auto mb-3"></div>
+          <p class="quote-author mt-3 mb-0">Priya S.</p>
+        </div>
+      </div>
+      <div class="col-md-4 rv d2">
+        <div class="text-center px-lg-2">
+          <p class="quote-text mb-4">"Their spray tan is genuinely the best in Mayfair. Natural colour, no streaks, and it lasts brilliantly. The whole experience feels five-star."</p>
+          <div class="gold-line mx-auto mb-3"></div>
+          <p class="quote-author mt-3 mb-0">Emily R.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 6 · GALLERY ═══════════ -->
+<section class="bg-dk sec-pad" id="gallery">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4 rv">
+      <div>
+        <p class="lbl c-gd mb-2">Our Space</p>
+        <h2 class="hd-lg c-cr mb-0">The Gallery</h2>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="gal-btn" id="galPrev" aria-label="Previous"><i class="bi bi-arrow-left"></i></button>
+        <button class="gal-btn" id="galNext" aria-label="Next"><i class="bi bi-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="gal-row mb-5" id="galTrack">
+      <div class="gal-item">
+        <img src="https://lh3.googleusercontent.com/grass-cs/ACvplmOn4ZeVmXBq1i31ohk90AIK5Uk8Foj6c1PvYjyrAXNEkk4UiV87Uj-aI_P6XXlxyHGnZkAxJ0WBt0-DRh0VFEzecQDsmYtKu6Wz5N5CWgYVukEA0EpV1402AgFxpoR2NtbHy-fPrp2oQtnq=s680-w680-h510-rw" alt="Contemporary Mayfair beauty salon interior with luxurious seating">
+      </div>
+      <div class="gal-item">
+        <img src="https://lh3.googleusercontent.com/grass-cs/ACvplmOtVsr13S90v8ZoLXo_91JFHQ00FYqwWzKnapEQSPvUX7wEXbk9LvlW725kr9ZI9jmVExIROzYzar3bQ2RTOo6SryIjKJKj1dM0nIDXW6mdxetzXST5rZMFjj8Zu-aykaoSWGhN=s680-w680-h510-rw" alt="Chic cosmetics display at Mayfair Aesthetics salon">
+      </div>
+      <div class="gal-item">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnjDPUgEk1717HgkGZPJYbWnlGDPRpTv4EIOXfj79KgsvL9gxOWrCB2-dp_GJsBR6J-7Go7EdvLFpp4PptArpvvVzUbzs5YV01F9rkSg6yXLXc0SPO26e4cicRtJrIPuvj-mavKZLde4FK_=s680-w680-h510-rw" alt="Modern backwash chairs in the Mayfair beauty salon">
+      </div>
+      <div class="gal-item">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlX3xZ_fmr4aQ19wHttlWL7NSz4DmowerTxXtXDDVwkJ3P5ClDwXS8RUhrpkD6NNfuR-C4TWD85LCoC5y4oJtCB9UvbXdmJ0-ABfDFvypLVHCuOPwj60bUJzkZ9_RpqcoFl2ezaiNEmGNo=s680-w680-h510-rw" alt="Stylish treatment stations inside the Mayfair salon">
+      </div>
+      <div class="gal-item">
+        <img src="https://images.pexels.com/photos/12115016/pexels-photo-12115016.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Beautician performing facial at Mayfair Aesthetics clinic">
+      </div>
+    </div>
+
+    <div class="text-center rv">
+      <a href="#" class="btn-ghost">View More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 7 · MEET THE TEAM ═══════════ -->
+<section class="bg-cr sec-pad" id="team">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6 rv">
+        <p class="lbl c-gd mb-2">Our Team</p>
+        <h2 class="hd-lg c-ck mb-3">Meet The Experts<br>Behind Mayfair</h2>
+        <div class="gold-line mb-4"></div>
+        <p class="body-copy mb-3" style="max-width:460px;">
+          Our team of professional female therapists are hand-picked for their skill, warmth and dedication to excellence. Every member is fully qualified with years of specialist training in advanced aesthetics and beauty treatments.
+        </p>
+        <p class="body-copy mb-3" style="max-width:460px;">
+          Hygiene is at the core of everything we do. We adhere to the highest clinical standards, using single-use disposables and medical-grade sterilisation throughout. Your comfort and safety are our absolute priority.
+        </p>
+        <p class="body-copy mb-4" style="max-width:460px;">
+          From luxury facials and laser hair removal to bespoke manicures and our award-winning spray tans, each treatment is delivered with precision, care and an unwavering eye for detail.
+        </p>
+        <a href="#contact" class="btn-ghost dark">Get In Touch</a>
+      </div>
+      <div class="col-lg-6 rv d1">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWn4c8yZYZn4Xvqyh3pDLjqEzrtqLMUtUEuw_e3iTC7JKhqm4Y3PHM-6eQpdqhw19T7U5BFxnJUwbz9jMNhNuqFCf1ts4dfQczhpBwLWnOaVDU9Nefktjq9WSqqTJIn4hyPg8WAruA=s680-w680-h510-rw" alt="Professional beauty therapist at Mayfair Aesthetics salon" class="team-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 8 · HOURS & LOCATION ═══════════ -->
+<section class="bg-dk sec-pad" id="hours">
+  <div class="container" id="contact">
+    <div class="row g-5">
+      <div class="col-lg-6 rv">
+        <p class="lbl c-gd mb-2">Visit Us</p>
+        <h2 class="hd-lg c-cr mb-3">Hours &amp; Location</h2>
+        <div class="gold-line mb-4"></div>
+        <ul class="hrs-list mt-3" style="max-width:380px;">
+          <li><span class="c-cr">Monday</span><span class="c-gd">11:00 am — 8:00 pm</span></li>
+          <li><span class="c-cr">Tuesday</span><span class="c-gd">11:00 am — 8:00 pm</span></li>
+          <li><span class="c-cr">Wednesday</span><span class="c-gd">11:00 am — 8:00 pm</span></li>
+          <li><span class="c-cr">Thursday</span><span class="c-gd">11:00 am — 8:00 pm</span></li>
+          <li><span class="c-cr">Friday</span><span class="c-gd">11:00 am — 8:00 pm</span></li>
+          <li><span class="c-cr">Saturday</span><span class="c-gd">12:00 pm — 6:00 pm</span></li>
+          <li><span class="c-cr">Sunday</span><span class="c-gd">Closed</span></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-6 rv d1">
+        <p class="lbl c-gd mb-2">Address</p>
+        <p class="body-copy c-cr mb-0" style="font-size:.74rem;">5 Dering Street</p>
+        <p class="body-copy c-cr mb-0" style="font-size:.74rem;">Mayfair, London</p>
+        <p class="body-copy c-cr mb-4" style="font-size:.74rem;">W1S 1AA</p>
+
+        <p class="lbl c-gd mb-2 mt-4">Phone</p>
+        <p class="body-copy mb-3">
+          <a href="tel:+442074991115" class="c-cr" style="text-decoration:none;">+44 (0)20 7499 1115</a>
+        </p>
+
+        <p class="lbl c-gd mb-2">Email</p>
+        <p class="body-copy mb-4">
+          <a href="mailto:info@mayfairaesthetics.co.uk" class="c-cr" style="text-decoration:none;">info@mayfairaesthetics.co.uk</a>
+        </p>
+
+        <iframe
+          class="map-embed"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d620.7!2d-0.1448!3d51.5132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4876052400000001%3A0x1!2s5+Dering+St%2C+London+W1S+1AA!5e0!3m2!1sen!2suk!4v1700000000000"
+          allowfullscreen="" loading="lazy"
+          title="Mayfair Aesthetics location — 5 Dering Street, London">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 9 · FOOTER ═══════════ -->
+<footer class="bg-cr" style="padding:3.2rem 0 1.6rem; border-top:1px solid rgba(22,19,17,.06);">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-4">
+        <a href="#" style="text-decoration:none;">
+          <span class="serif c-ck" style="font-size:1.2rem; font-weight:500;">Mayfair<span class="c-gd">.</span></span>
+        </a>
+        <p class="body-copy mt-3 mb-0" style="font-size:.6rem; max-width:250px;">
+          Award-winning beauty clinic in the heart of Mayfair, London. Luxury treatments since 2001.
+        </p>
+      </div>
+      <div class="col-lg-4">
+        <p class="lbl c-ck mb-3">Quick Links</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#about" class="ftr-link">About</a>
+          <a href="#treatments" class="ftr-link">Treatments</a>
+          <a href="#gallery" class="ftr-link">Gallery</a>
+          <a href="#testimonials" class="ftr-link">Reviews</a>
+          <a href="#hours" class="ftr-link">Hours</a>
+          <a href="#contact" class="ftr-link">Contact</a>
+        </div>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <p class="lbl c-ck mb-3">Follow Us</p>
+        <div class="d-flex gap-2 justify-content-lg-end">
+          <a href="#" class="soc" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="soc" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="soc" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="#" class="soc" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr style="border-color:rgba(22,19,17,.06);">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-2">
+      <p class="lbl c-mx mb-2 mb-md-0" style="font-size:.42rem;">
+        &copy; 2025 Mayfair Aesthetics &amp; Beauty. All Rights Reserved.
+      </p>
+      <div class="d-flex gap-3">
+        <a href="#" class="ftr-link" style="font-size:.42rem;">Privacy Policy</a>
+        <a href="#" class="ftr-link" style="font-size:.42rem;">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── 1. Navbar scroll → solid ── */
+  var nav = document.getElementById('topNav');
+  function checkScroll() {
+    nav.classList.toggle('solid', window.scrollY > 50);
+  }
+  window.addEventListener('scroll', checkScroll, { passive: true });
+  checkScroll();
+
+  /* ── 2. Close mobile menu on link click ── */
+  var menuEl = document.getElementById('navMenu');
+  document.querySelectorAll('#navMenu .nav-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var inst = bootstrap.Collapse.getInstance(menuEl);
+      if (inst) inst.hide();
+    });
+  });
+
+  /* ── 3. Smooth scroll for all anchor links ── */
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* ── 4. Gallery arrow navigation ── */
+  var track = document.getElementById('galTrack');
+  var prevBtn = document.getElementById('galPrev');
+  var nextBtn = document.getElementById('galNext');
+
+  function getSlideWidth() {
+    var item = track.querySelector('.gal-item');
+    if (!item) return 360;
+    var gap = parseFloat(window.getComputedStyle(track).gap) || 16;
+    return item.offsetWidth + gap;
+  }
+
+  nextBtn.addEventListener('click', function () {
+    track.scrollBy({ left: getSlideWidth(), behavior: 'smooth' });
+  });
+  prevBtn.addEventListener('click', function () {
+    track.scrollBy({ left: -getSlideWidth(), behavior: 'smooth' });
+  });
+
+  /* ── 5. Scroll-reveal (IntersectionObserver) ── */
+  var revealEls = document.querySelectorAll('.rv');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  revealEls.forEach(function (el) { observer.observe(el); });
+
+})();
+</script>
+
+</body>
+</html>
